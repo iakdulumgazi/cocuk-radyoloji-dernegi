@@ -22,6 +22,24 @@ export type WebinarEvent = {
 
 const all: WebinarEvent[] = [
   {
+    slug: "cumhuriyet-bayrami-2026",
+    poster: "/events/cumhuriyet-bayrami.jpg",
+    date: "29 Ekim 2026",
+    iso: "2026-10-29",
+    time: "",
+    topic: "29 Ekim Cumhuriyet Bayramımız Kutlu Olsun",
+    series: "Çocuk Radyolojisi Derneği Yönetim Kurulu Mesajı",
+    moderators: [],
+    speakers: [],
+    register: "",
+    kind: "duyuru",
+    body:
+      "Ulu Önder Mustafa Kemal Atatürk'ün bizlere emanet ettiği Cumhuriyetimiz, aydınlık " +
+      "yarınlarımızın en güçlü teminatıdır. Cumhuriyetimizin 103. yılında, çağdaş, bilimsel ve " +
+      "özgür bir gelecek için azim ve inançla çalışmaya devam ediyoruz. 29 Ekim Cumhuriyet " +
+      "Bayramımız kutlu olsun.",
+  },
+  {
     slug: "olagan-genel-kurul-2026",
     poster: "/events/genel-kurul.jpg",
     date: "24 Ekim 2026",
