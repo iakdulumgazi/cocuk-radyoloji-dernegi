@@ -22,6 +22,29 @@ export type WebinarEvent = {
 
 const all: WebinarEvent[] = [
   {
+    slug: "olagan-genel-kurul-2026-yeni-duyuru",
+    poster: "/events/genel-kurul-yeni-duyuru.jpg",
+    date: "26 Kasım 2026",
+    iso: "2026-11-26",
+    time: "17:20",
+    topic: "Olağan Genel Kurul Yeni Duyurusu",
+    series: "Çocuk Radyolojisi Derneği Yönetim Kurulu Duyurusu",
+    moderators: [],
+    speakers: [],
+    register: "",
+    kind: "duyuru",
+    pdf: "/genel-kurul-2026-yeni-duyuru.pdf",
+    body:
+      "Çocuk Radyolojisi Derneği Olağan Genel Kurulunun 24 Ekim 2026 Cumartesi günü saat 10.00'da " +
+      "Erciyes Üniversitesi Tıp Fakültesi Çocuk Radyolojisi Bilim Dalı'nda yapılması planlanan " +
+      "toplantısı, yeterli yasal çoğunluk sağlanamadığı için gerçekleştirilememiştir. İkinci toplantı " +
+      "daha önce bildirildiği şekilde, 26 Kasım 2026 Perşembe günü saat 17.20'de Pine Beach Belek " +
+      "Kongre Merkezi, Salon 3, Antalya adresinde nisapsız olarak yapılacaktır. Dernekler yasası " +
+      "gereği Genel Kurul'da vekalet ile oy kullanılmamaktadır; bu nedenle toplantıda bizzat " +
+      "bulunmanız gerekmektedir. Kimlik ibrazı zorunludur (nüfus cüzdanı, pasaport ve ehliyet " +
+      "geçerlidir). Gündem maddeleri ektedir.",
+  },
+  {
     slug: "cumhuriyet-bayrami-2026",
     poster: "/events/cumhuriyet-bayrami.jpg",
     date: "29 Ekim 2026",
