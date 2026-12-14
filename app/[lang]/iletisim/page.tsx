@@ -1,18 +1,26 @@
-export default function IletisimPage() {
+import { notFound } from "next/navigation";
+import { getDictionary } from "@/lib/dictionaries";
+import { hasLocale } from "@/lib/i18n";
+
+export default async function IletisimPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const c = getDictionary(lang).contact;
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
-      <h1 className="text-3xl font-bold mb-2 text-slate-800">İletişim</h1>
+      <h1 className="text-3xl font-bold mb-2 text-slate-800">{c.title}</h1>
       <div className="w-10 h-0.5 bg-rose-500 rounded mb-10" />
 
       <div className="max-w-md">
         {/* Info */}
         <div>
-          <h2 className="text-lg font-semibold text-slate-700 mb-6">İletişim Bilgileri</h2>
+          <h2 className="text-lg font-semibold text-slate-700 mb-6">{c.info}</h2>
           <div className="space-y-5">
             <div className="flex items-start gap-4">
               <span className="text-xl mt-0.5">📧</span>
               <div>
-                <div className="font-medium text-slate-600 text-sm">E-posta</div>
+                <div className="font-medium text-slate-600 text-sm">{c.email}</div>
                 <a href="mailto:cocukradyolojidernegi@gmail.com" className="text-sm text-indigo-600 hover:underline">
                   cocukradyolojidernegi@gmail.com
                 </a>
@@ -21,17 +29,17 @@ export default function IletisimPage() {
             <div className="flex items-start gap-4">
               <span className="text-xl mt-0.5">📍</span>
               <div>
-                <div className="font-medium text-slate-600 text-sm">Adres</div>
+                <div className="font-medium text-slate-600 text-sm">{c.address}</div>
                 <div className="text-sm text-slate-500 leading-relaxed">
-                  Çocuk Radyolojisi Derneği<br />
-                  Kayseri, Türkiye
+                  {c.addressName}<br />
+                  {c.addressCity}
                 </div>
               </div>
             </div>
           </div>
 
           <div className="mt-10">
-            <h3 className="font-semibold text-slate-700 mb-4">Sosyal Medya</h3>
+            <h3 className="font-semibold text-slate-700 mb-4">{c.social}</h3>
             <div className="flex flex-col gap-3">
               <a
                 href="https://www.instagram.com/cocukradyolojisi/"
@@ -54,7 +62,7 @@ export default function IletisimPage() {
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
-                YouTube — Çocuk Radyolojisi Derneği
+                {c.youtubeLabel}
               </a>
             </div>
           </div>

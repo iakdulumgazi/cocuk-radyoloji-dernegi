@@ -185,3 +185,91 @@ const all: WebinarEvent[] = [
 ];
 
 export const events: WebinarEvent[] = [...all].sort((a, b) => b.iso.localeCompare(a.iso));
+
+// ---- İngilizce çeviriler ----
+// Yeni etkinlik eklerken buraya da aynı slug ile İngilizce metin eklenir;
+// eklenmezse İngilizce sayfada Türkçe metin gösterilir.
+type EventEn = { topic: string; series: string; body?: string };
+
+const eventsEn: Record<string, EventEn> = {
+  "olagan-genel-kurul-2026-yeni-duyuru": {
+    topic: "New Announcement: Ordinary General Assembly",
+    series: "Announcement of the Board of the Society of Pediatric Radiology",
+    body:
+      "The Ordinary General Assembly of the Society of Pediatric Radiology, planned for Saturday, 24 October 2026 " +
+      "at 10:00 at the Erciyes University Faculty of Medicine, Division of Pediatric Radiology, could not be held " +
+      "because the required legal quorum was not reached. As announced earlier, the second meeting will be held " +
+      "without a quorum requirement on Thursday, 26 November 2026 at 17:20 at Pine Beach Belek Congress Center, " +
+      "Hall 3, Antalya. Under the Law on Associations, proxy voting is not permitted at the General Assembly; " +
+      "therefore you must attend in person. Presenting identification is mandatory (ID card, passport and " +
+      "driver's license are valid). The agenda items are attached.",
+  },
+  "cumhuriyet-bayrami-2026": {
+    topic: "Happy Republic Day, 29 October",
+    series: "Message from the Board of the Society of Pediatric Radiology",
+    body:
+      "The Republic, entrusted to us by the great leader Mustafa Kemal Atatürk, is the strongest guarantee of " +
+      "our bright future. In the 103rd year of our Republic, we continue to work with determination and faith " +
+      "for a modern, scientific and free future. Happy Republic Day, 29 October.",
+  },
+  "olagan-genel-kurul-2026": {
+    topic: "Ordinary General Assembly Meeting",
+    series: "Announcement of the Board of the Society of Pediatric Radiology",
+    body:
+      "The Ordinary General Assembly of our society will be held on Saturday, 24 October 2026 at 10:00 at the " +
+      "Erciyes University Faculty of Medicine, Division of Pediatric Radiology, with the agenda items listed " +
+      "below. If the required legal quorum is not reached at this meeting, the second meeting will be held " +
+      "without a quorum requirement on Thursday, 26 November 2026 at 17:20 at Pine Beach Belek Congress Center, " +
+      "Hall 3, Antalya. Under the Law on Associations, proxy voting is not permitted at the General Assembly; " +
+      "you must attend in person and present identification.",
+  },
+  "cocuklarda-snik-goruntuleme": {
+    topic: "Imaging in Sensorineural Hearing Loss in Children: Clues for Syndromic Hearing Loss",
+    series: "TRD Pediatric Radiology Education and Research Group Online Meeting",
+  },
+  "pediatrik-ards": {
+    topic: "Diagnosis and Differential Diagnosis in Pediatric ARDS with Cases",
+    series: "TRD Pediatric Radiology Education and Research Group Online Meeting",
+  },
+  "yenidogan-akciger": {
+    topic: "Clinical–Radiological Dialogue in Neonatal Lung Diseases",
+    series: "Society of Pediatric Radiology Continuing Education Meetings",
+  },
+  "minik-hastalar-buyuk-aciller": {
+    topic: "Little Patients, Big Emergencies",
+    series: "TRD Emergency Radiology Education and Research Group Online Meeting",
+  },
+  "kore-pediatrik-radyoloji": {
+    topic: "Korea and My Experiences with Pediatric Radiology in Korea",
+    series: "Society of Pediatric Radiology Continuing Education Meetings",
+  },
+  "pediatrik-karaciger-tumorleri": {
+    topic: "Pediatric Liver Tumors",
+    series: "TRD Pediatric Radiology Education and Research Group Online Meeting",
+  },
+};
+
+const affilEn: Record<string, string> = {
+  "Ankara Üniversitesi Tıp Fakültesi, Radyoloji Anabilim Dalı": "Ankara University Faculty of Medicine, Department of Radiology",
+  "Ondokuz Mayıs Üniversitesi Tıp Fakültesi Radyoloji Anabilim Dalı": "Ondokuz Mayıs University Faculty of Medicine, Department of Radiology",
+  "Ondokuz Mayıs Üniversitesi Çocuk Sağlığı ve Hastalıkları AD, Yenidoğan Bilim Dalı":
+    "Ondokuz Mayıs University, Department of Pediatrics, Division of Neonatology",
+  "McMaster University, Department of Medical Imaging, Hamilton, Kanada": "McMaster University, Department of Medical Imaging, Hamilton, Canada",
+  "Ankara Etlik Şehir Hastanesi Çocuk Radyoloji Kliniği": "Ankara Etlik City Hospital, Pediatric Radiology Clinic",
+  "Koç Üniversitesi Tıp Fakültesi, Radyoloji AD, İstanbul": "Koç University School of Medicine, Department of Radiology, Istanbul",
+  "Sağlık Bilimleri Üniversitesi, Hamidiye Tıp Fakültesi, Bakırköy Dr. Sadi Konuk SUAM, İstanbul":
+    "University of Health Sciences, Hamidiye Faculty of Medicine, Bakırköy Dr. Sadi Konuk Training and Research Hospital, Istanbul",
+  "Hacettepe Üniversitesi Tıp Fakültesi Çocuk Radyolojisi Bilim Dalı": "Hacettepe University Faculty of Medicine, Division of Pediatric Radiology",
+};
+
+export function translateAffil(affil: string | undefined, lang: "tr" | "en"): string | undefined {
+  if (!affil || lang === "tr") return affil;
+  return affilEn[affil] ?? affil;
+}
+
+// İngilizce görünümde metinleri çevrilmiş etkinlik döndürür (çevirisi yoksa Türkçe kalır).
+export function localizeEvent(e: WebinarEvent, lang: "tr" | "en"): WebinarEvent {
+  if (lang === "tr") return e;
+  const t = eventsEn[e.slug];
+  return t ? { ...e, topic: t.topic, series: t.series, body: t.body ?? e.body } : e;
+}

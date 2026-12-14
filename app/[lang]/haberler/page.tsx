@@ -1,7 +1,11 @@
 import Image from "next/image";
-import { events, WebinarEvent } from "@/lib/events";
+import { notFound } from "next/navigation";
+import { events, localizeEvent, translateAffil, WebinarEvent } from "@/lib/events";
+import { getDictionary, type Dictionary } from "@/lib/dictionaries";
+import { formatLongDate, hasLocale, localizeName, type Locale } from "@/lib/i18n";
 
-function EventCard({ e }: { e: WebinarEvent }) {
+function EventCard({ e, lang, t }: { e: WebinarEvent; lang: Locale; t: Dictionary }) {
+  const n = t.news;
   return (
     <article
       key={e.slug}
@@ -15,7 +19,7 @@ function EventCard({ e }: { e: WebinarEvent }) {
       >
         <Image
           src={e.poster}
-          alt={`${e.topic} afişi`}
+          alt={`${e.topic} ${n.posterAlt}`}
           width={640}
           height={800}
           unoptimized
@@ -25,11 +29,11 @@ function EventCard({ e }: { e: WebinarEvent }) {
       <div className="p-5 sm:py-6 sm:pr-6 sm:pl-0">
         <div className="flex items-center gap-2 mb-3">
           {e.kind === "duyuru" ? (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">Duyuru</span>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">{n.announcement}</span>
           ) : (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">Webinar</span>
+            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">{n.webinar}</span>
           )}
-          <span className="text-xs text-slate-400">{e.date}{e.time && ` · ${e.time}`}</span>
+          <span className="text-xs text-slate-400">{formatLongDate(e.iso, lang, e.date)}{e.time && ` · ${e.time}`}</span>
         </div>
         <h2 className="text-lg font-bold text-slate-800 leading-snug">{e.topic}</h2>
         <p className="text-sm text-slate-500 mt-1 leading-relaxed">{e.series}</p>
@@ -45,7 +49,7 @@ function EventCard({ e }: { e: WebinarEvent }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-medium transition-colors"
           >
-            Duyuru metnini indir (PDF)
+            {n.downloadPdf}
             <span aria-hidden>↓</span>
           </a>
         )}
@@ -53,11 +57,11 @@ function EventCard({ e }: { e: WebinarEvent }) {
         <div className="mt-4 space-y-3 text-sm">
           {e.moderators.length > 0 && (
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wide text-rose-500">Moderatör</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-rose-500">{n.moderator}</span>
               {e.moderators.map((p) => (
                 <div key={p.name} className="mt-0.5">
-                  <span className="font-medium text-slate-700">{p.name}</span>
-                  {p.affil && <span className="block text-xs text-slate-400">{p.affil}</span>}
+                  <span className="font-medium text-slate-700">{localizeName(p.name, lang)}</span>
+                  {p.affil && <span className="block text-xs text-slate-400">{translateAffil(p.affil, lang)}</span>}
                 </div>
               ))}
             </div>
@@ -65,12 +69,12 @@ function EventCard({ e }: { e: WebinarEvent }) {
           {e.speakers.length > 0 && (
             <div>
               <span className="text-xs font-semibold uppercase tracking-wide text-indigo-600">
-                {e.speakers.length > 1 ? "Konuşmacılar" : "Konuşmacı"}
+                {e.speakers.length > 1 ? n.speakers : n.speaker}
               </span>
               {e.speakers.map((p) => (
                 <div key={p.name} className="mt-0.5">
-                  <span className="font-medium text-slate-700">{p.name}</span>
-                  {p.affil && <span className="block text-xs text-slate-400">{p.affil}</span>}
+                  <span className="font-medium text-slate-700">{localizeName(p.name, lang)}</span>
+                  {p.affil && <span className="block text-xs text-slate-400">{translateAffil(p.affil, lang)}</span>}
                 </div>
               ))}
             </div>
@@ -83,7 +87,7 @@ function EventCard({ e }: { e: WebinarEvent }) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors"
           >
-            Kayıt İçin Tıklayınız <span aria-hidden>→</span>
+            {n.register} <span aria-hidden>→</span>
           </a>
         )}
       </div>
@@ -91,21 +95,25 @@ function EventCard({ e }: { e: WebinarEvent }) {
   );
 }
 
-export default function HaberlerPage() {
+export default async function HaberlerPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const t = getDictionary(lang);
   const today = new Date().toISOString().slice(0, 10);
-  const upcoming = events.filter((e) => e.iso >= today);
-  const past = events.filter((e) => e.iso < today);
+  const localized = events.map((e) => localizeEvent(e, lang));
+  const upcoming = localized.filter((e) => e.iso >= today);
+  const past = localized.filter((e) => e.iso < today);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
-      <h1 className="text-3xl font-bold mb-2 text-slate-800">Haberler & Etkinlikler</h1>
+      <h1 className="text-3xl font-bold mb-2 text-slate-800">{t.news.title}</h1>
       <div className="w-10 h-0.5 bg-rose-500 rounded mb-10" />
 
       {upcoming.length > 0 && (
         <section className="mb-14">
-          <h2 className="text-lg font-semibold text-slate-700 mb-6">Yaklaşan Etkinlikler</h2>
+          <h2 className="text-lg font-semibold text-slate-700 mb-6">{t.news.upcoming}</h2>
           <div className="space-y-8">
-            {upcoming.map((e) => <EventCard key={e.slug} e={e} />)}
+            {upcoming.map((e) => <EventCard key={e.slug} e={e} lang={lang} t={t} />)}
           </div>
         </section>
       )}
@@ -113,17 +121,17 @@ export default function HaberlerPage() {
       {past.length > 0 && (
         <section>
           <h2 className="text-lg font-semibold text-slate-500 mb-6 flex items-center gap-3">
-            Geçmiş Etkinlikler
+            {t.news.past}
             <span className="flex-1 h-px bg-slate-200" />
           </h2>
           <div className="space-y-8 opacity-80">
-            {past.map((e) => <EventCard key={e.slug} e={e} />)}
+            {past.map((e) => <EventCard key={e.slug} e={e} lang={lang} t={t} />)}
           </div>
         </section>
       )}
 
       {upcoming.length === 0 && past.length === 0 && (
-        <p className="text-slate-500">Henüz etkinlik bulunmamaktadır.</p>
+        <p className="text-slate-500">{t.news.none}</p>
       )}
 
     </div>

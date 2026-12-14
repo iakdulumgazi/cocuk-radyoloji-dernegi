@@ -3,26 +3,43 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef, useEffect, useCallback } from "react";
 import { usePathname } from "next/navigation";
+import { localePath, type Locale } from "@/lib/i18n";
 
-const links = [
-  { href: "/", label: "Ana Sayfa" },
-  { href: "/hakkimizda", label: "Hakkımızda" },
-  { href: "/haberler", label: "Haberler & Etkinlikler" },
-  { href: "/egitim", label: "Eğitim & Kaynaklar" },
-  { href: "/uyelik", label: "Üyelik" },
-  { href: "/iletisim", label: "İletişim" },
-];
+type NavLabels = {
+  home: string;
+  about: string;
+  news: string;
+  education: string;
+  membership: string;
+  contact: string;
+  menu: string;
+  switchTo: string;
+  switchShort: string;
+};
 
 const itemClass = (active: boolean) =>
   `px-4 h-11 flex items-center whitespace-nowrap text-sm font-medium transition-colors ${
     active ? "bg-white/15 text-white" : "text-slate-300 hover:text-white hover:bg-white/10"
   }`;
 
-export default function Navbar() {
+export default function Navbar({ lang, siteName, nav }: { lang: Locale; siteName: string; nav: NavLabels }) {
   const pathname = usePathname();
+  const links = [
+    { href: localePath(lang, "/"), label: nav.home },
+    { href: localePath(lang, "/hakkimizda"), label: nav.about },
+    { href: localePath(lang, "/haberler"), label: nav.news },
+    { href: localePath(lang, "/egitim"), label: nav.education },
+    { href: localePath(lang, "/uyelik"), label: nav.membership },
+    { href: localePath(lang, "/iletisim"), label: nav.contact },
+  ];
+  // Dil değiştirme: aynı sayfanın diğer dildeki adresi
+  const rest = lang === "en" ? pathname.replace(/^\/en(?=\/|$)/, "") || "/" : pathname;
+  const otherLang: Locale = lang === "en" ? "tr" : "en";
+  const switchHref = localePath(otherLang, rest);
   const [open, setOpen] = useState(false);
   // Başta hepsi görünür; istemcide ölçüm yapılınca sığmayanlar menüye taşınır.
   const [visibleCount, setVisibleCount] = useState(links.length);
+  const linkCount = links.length;
 
   const navRef = useRef<HTMLElement>(null);
   const rowRef = useRef<HTMLDivElement>(null);
@@ -52,9 +69,9 @@ export default function Navbar() {
     };
 
     let count = fit(0);
-    if (count < links.length) count = fit(moreW); // taşma varsa hamburger yeri ayır
+    if (count < linkCount) count = fit(moreW); // taşma varsa hamburger yeri ayır
     setVisibleCount(count);
-  }, []);
+  }, [linkCount]);
 
   useEffect(() => {
     recalc();
@@ -69,7 +86,7 @@ export default function Navbar() {
       ro.disconnect();
       window.removeEventListener("resize", recalc);
     };
-  }, [recalc]);
+  }, [recalc, lang]);
 
   // Sayfa değişince menüyü kapat
   useEffect(() => setOpen(false), [pathname]);
@@ -92,7 +109,7 @@ export default function Navbar() {
       {/* Beyaz bant: logo + başlık */}
       <div className="bg-white w-full border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-3 sm:gap-4 py-3">
-          <Link href="/" className="shrink-0">
+          <Link href={localePath(lang, "/")} className="shrink-0">
             <Image
               src="/logo.png"
               alt="ÇRD Logo"
@@ -103,10 +120,26 @@ export default function Navbar() {
             />
           </Link>
           <Link
-            href="/"
+            href={localePath(lang, "/")}
             className="text-xl sm:text-3xl lg:text-4xl font-bold text-slate-800 hover:text-indigo-700 transition-colors leading-tight"
           >
-            Çocuk Radyolojisi Derneği
+            {siteName}
+          </Link>
+
+          {/* Dil değiştirme (sağ üst) */}
+          <Link
+            href={switchHref}
+            hrefLang={otherLang}
+            lang={otherLang}
+            aria-label={nav.switchTo}
+            title={nav.switchTo}
+            className="ml-auto shrink-0 inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-600 hover:border-indigo-300 hover:text-indigo-700 hover:bg-indigo-50 transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" strokeWidth={1.8} />
+              <path strokeWidth={1.8} d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+            </svg>
+            {nav.switchShort}
           </Link>
         </div>
       </div>
@@ -127,11 +160,11 @@ export default function Navbar() {
                 <button
                   onClick={() => setOpen((o) => !o)}
                   className="px-3 h-11 ml-auto flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
-                  aria-label="Menü"
+                  aria-label={nav.menu}
                   aria-expanded={open}
                 >
                   {/* Görünür liste boşsa "Menü" yazısını da göster */}
-                  {visible.length === 0 && <span className="text-sm font-medium">Menü</span>}
+                  {visible.length === 0 && <span className="text-sm font-medium">{nav.menu}</span>}
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {open ? (
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

@@ -3,35 +3,47 @@
 import { useState } from "react";
 import Link from "next/link";
 import { videos } from "@/lib/videos";
+import { localePath, type Locale } from "@/lib/i18n";
 
-function formatDate(iso: string) {
-  const [year, month, day] = iso.split("-");
-  const months = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
-  return `${Number(day)} ${months[Number(month) - 1]} ${year}`;
-}
+type VideosText = {
+  back: string;
+  title: string;
+  count: string;
+  youtube: string;
+  note: string;
+  showDesc: string;
+  hideDesc: string;
+  months: string[];
+};
 
-export default function VideolarPage() {
+export default function VideoGrid({ lang, text }: { lang: Locale; text: VideosText }) {
+  const formatDate = (iso: string) => {
+    const [year, month, day] = iso.split("-");
+    return `${Number(day)} ${text.months[Number(month) - 1]} ${year}`;
+  };
+
   const [activeId, setActiveId] = useState<string | null>(null);
   const [expandedDesc, setExpandedDesc] = useState<string | null>(null);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-16">
       <div className="mb-2">
-        <Link href="/egitim" className="text-sm text-indigo-600 hover:text-indigo-800">← Eğitim & Kaynaklar</Link>
+        <Link href={localePath(lang, "/egitim")} className="text-sm text-indigo-600 hover:text-indigo-800">{text.back}</Link>
       </div>
-      <h1 className="text-3xl font-bold text-slate-800 mt-3">Video Eğitimler</h1>
+      <h1 className="text-3xl font-bold text-slate-800 mt-3">{text.title}</h1>
       <div className="w-10 h-0.5 bg-rose-500 rounded mb-4" />
       <p className="text-slate-500 mb-10 text-sm">
-        {videos.length} video ·{" "}
+        {videos.length} {text.count} ·{" "}
         <a
           href="https://www.youtube.com/@%C3%87ocukRadyolojisiDerne%C4%9Fi/videos"
           target="_blank"
           rel="noopener noreferrer"
           className="text-indigo-600 hover:underline"
         >
-          YouTube kanalına git →
+          {text.youtube}
         </a>
       </p>
+      {text.note && <p className="-mt-6 mb-10 text-xs text-slate-400">{text.note}</p>}
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {videos.map((v) => {
@@ -87,7 +99,7 @@ export default function VideolarPage() {
                       onClick={() => setExpandedDesc(isDescOpen ? null : v.id)}
                       className="text-xs text-indigo-600 hover:text-indigo-800 font-medium"
                     >
-                      {isDescOpen ? "Açıklamayı gizle ▲" : "Açıklamayı gör ▼"}
+                      {isDescOpen ? text.hideDesc : text.showDesc}
                     </button>
                     {isDescOpen && (
                       <pre className="mt-2 text-xs text-slate-600 whitespace-pre-wrap font-sans leading-relaxed border-t border-slate-100 pt-2">

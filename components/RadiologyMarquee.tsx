@@ -19,7 +19,7 @@ function Track({ hidden = false }: { hidden?: boolean }) {
   );
 }
 
-export default function RadiologyMarquee() {
+export default function RadiologyMarquee({ kicker, title, text }: { kicker: string; title: string; text: string }) {
   return (
     <section className="relative overflow-hidden bg-slate-900">
       {/* Kayan radyoloji görüntüleri (arka plan) */}
@@ -43,13 +43,13 @@ export default function RadiologyMarquee() {
       {/* Slogan */}
       <div className="relative text-center px-4 py-14 sm:py-20">
         <p className="text-indigo-300 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] mb-3">
-          Çocuk Radyolojisi Derneği · 2014
+          {kicker}
         </p>
         <h2 className="text-white text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
-          Pediatrik Radyolojide Bilim ve Dayanışma
+          {title}
         </h2>
         <p className="text-slate-200 text-sm sm:text-base mt-3 max-w-2xl mx-auto leading-relaxed">
-          Çocukların doğru, güvenli ve nitelikli görüntülenmesi için eğitim, araştırma ve mesleki iş birliği.
+          {text}
         </p>
       </div>
     </section>

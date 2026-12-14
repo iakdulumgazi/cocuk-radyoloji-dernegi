@@ -1,54 +1,26 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { videos } from "@/lib/videos";
+import { getDictionary } from "@/lib/dictionaries";
+import { hasLocale, localePath } from "@/lib/i18n";
 
-const categories = [
-  {
-    title: "Video Eğitimler",
-    icon: "🎬",
-    href: "/egitim/videolar",
-    preview: null as string[] | null,
-  },
-  {
-    title: "Vaka Arşivi",
-    icon: "🩻",
-    href: null,
-    preview: [
-      "Pediatrik beyin MRI vakaları",
-      "Neonatal toraks BT örnekleri",
-      "Çocuklarda batın ultrasonografisi",
-      "Pediatrik kas-iskelet radyolojisi",
-    ],
-  },
-  {
-    title: "Kılavuzlar & Protokoller",
-    icon: "📋",
-    href: null,
-    preview: [
-      "Pediatrik MRI sedasyon protokolü",
-      "Çocuklarda radyasyon doz optimizasyonu",
-      "Yenidoğan görüntüleme kılavuzu",
-      "Pediatrik kontrastlı inceleme rehberi",
-    ],
-  },
-  {
-    title: "Yayınlar & Makaleler",
-    icon: "📄",
-    href: null,
-    preview: [
-      "Türk Çocuk Radyolojisi Bülteni",
-      "Üye yayın listesi",
-      "Önerilen uluslararası dergiler",
-      "Kongre bildiri arşivi",
-    ],
-  },
-];
-
-export default function EgitimPage() {
+export default async function EgitimPage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const t = getDictionary(lang);
+  const ed = t.education;
   const latestVideos = videos.slice(0, 4);
+
+  const categories = [
+    { title: ed.videos, icon: "🎬", href: localePath(lang, "/egitim/videolar") as string | null, preview: null as string[] | null },
+    { title: ed.cases, icon: "🩻", href: null, preview: ed.casesItems },
+    { title: ed.guidelines, icon: "📋", href: null, preview: ed.guidelinesItems },
+    { title: ed.publications, icon: "📄", href: null, preview: ed.publicationsItems },
+  ];
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-16">
-      <h1 className="text-3xl font-bold mb-2" style={{ color: "#1a2f5e" }}>Eğitim & Kaynaklar</h1>
+      <h1 className="text-3xl font-bold mb-2" style={{ color: "#1a2f5e" }}>{ed.title}</h1>
       <div className="w-12 h-1 rounded mb-10" style={{ backgroundColor: "#c0392b" }} />
 
       <div className="grid md:grid-cols-2 gap-6">
@@ -77,7 +49,7 @@ export default function EgitimPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs text-indigo-600 mt-4 font-medium">Tüm videolar için tıklayın →</p>
+                <p className="text-xs text-indigo-600 mt-4 font-medium">{ed.videosCta}</p>
               </Link>
             );
           }
