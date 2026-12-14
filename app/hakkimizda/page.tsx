@@ -2,11 +2,11 @@ import Image from "next/image";
 
 export default function HakkimizdaPage() {
   const board = [
-    { name: "Prof. Dr. Suat FİTOZ", role: "Başkan", photo: "/board/fitoz.jpg" },
-    { name: "Prof. Dr. Meltem CEYHAN BİLGİCİ", role: "Başkan Yardımcısı", photo: "/board/ceyhan-bilgici.jpg" },
+    { name: "Prof. Dr. Suat FİTOZ", role: "Başkan", photo: "/board/fitoz.jpg", top: true },
+    { name: "Prof. Dr. Meltem CEYHAN BİLGİCİ", role: "Başkan Yardımcısı", photo: "/board/ceyhan-bilgici.jpg", top: true },
     { name: "Doç. Dr. Zehra Filiz KARAMAN", role: "Genel Sekreter", photo: "/board/karaman.jpg" },
     { name: "Doç. Dr. İsmail AKDULUM", role: "Sayman", photo: "/board/akdulum.png" },
-    { name: "Doç. Dr. Ercan AYAZ", role: "Üye", photo: "/board/ayaz.jpg" },
+    { name: "Doç. Dr. Ercan AYAZ", role: "Üye", photo: "/board/ayaz.jpg", top: true },
   ];
 
   return (
@@ -49,7 +49,7 @@ export default function HakkimizdaPage() {
                 alt={m.name}
                 width={96}
                 height={96}
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover ${m.top ? "object-top" : ""}`}
                 unoptimized
               />
             </div>
