@@ -16,9 +16,9 @@ export default function HakkimizdaPage() {
   ];
 
   const pastPresidents = [
-    { term: "2014–2021", name: "Abdulhakim COŞKUN", photo: "/board/coskun.jpg" },
-    { term: "2021–2023", name: "Berna OĞUZ", photo: "/board/oguz.jpg" },
-    { term: "2023–2026", name: "Ahmet SIĞIRCI", photo: "/board/sigirci.jpg" },
+    { term: "2014–2021", name: "Prof. Dr. Abdulhakim COŞKUN", photo: "/board/coskun.jpg" },
+    { term: "2021–2023", name: "Prof. Dr. Berna OĞUZ", photo: "/board/oguz.jpg" },
+    { term: "2023–2026", name: "Prof. Dr. Ahmet SIĞIRCI", photo: "/board/sigirci.jpg" },
   ];
 
   return (
