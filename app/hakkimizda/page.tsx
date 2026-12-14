@@ -16,9 +16,9 @@ export default function HakkimizdaPage() {
   ];
 
   const pastPresidents = [
-    { term: "2014–2021", name: "Abdulhakim COŞKUN" },
-    { term: "2021–2023", name: "Berna OĞUZ" },
-    { term: "2023–2026", name: "Ahmet SIĞIRCI" },
+    { term: "2014–2021", name: "Abdulhakim COŞKUN", photo: "/board/coskun.jpg" },
+    { term: "2021–2023", name: "Berna OĞUZ", photo: "/board/oguz.jpg" },
+    { term: "2023–2026", name: "Ahmet SIĞIRCI", photo: "/board/sigirci.jpg" },
   ];
 
   return (
@@ -96,8 +96,18 @@ export default function HakkimizdaPage() {
       <div className="w-10 h-0.5 bg-rose-500 rounded mb-8" />
       <div className="border border-slate-100 rounded-2xl divide-y divide-slate-100">
         {pastPresidents.map((p) => (
-          <div key={p.term} className="flex items-center gap-6 px-5 py-4">
-            <div className="w-28 shrink-0 text-sm font-semibold text-rose-500">{p.term}</div>
+          <div key={p.term} className="flex items-center gap-4 sm:gap-6 px-5 py-3">
+            <div className="w-24 sm:w-28 shrink-0 text-sm font-semibold text-rose-500">{p.term}</div>
+            <div className="w-14 h-14 shrink-0 rounded-full overflow-hidden border-2 border-slate-100">
+              <Image
+                src={p.photo}
+                alt={p.name}
+                width={56}
+                height={56}
+                className="w-full h-full object-cover"
+                unoptimized
+              />
+            </div>
             <div className="text-sm font-semibold text-slate-800">{p.name}</div>
           </div>
         ))}
