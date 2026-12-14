@@ -194,9 +194,9 @@ type EventEn = { topic: string; series: string; body?: string };
 const eventsEn: Record<string, EventEn> = {
   "olagan-genel-kurul-2026-yeni-duyuru": {
     topic: "New Announcement: Ordinary General Assembly",
-    series: "Announcement of the Board of the Society of Pediatric Radiology",
+    series: "Announcement of the Board of the Turkish Society of Pediatric Radiology",
     body:
-      "The Ordinary General Assembly of the Society of Pediatric Radiology, planned for Saturday, 24 October 2026 " +
+      "The Ordinary General Assembly of the Turkish Society of Pediatric Radiology, planned for Saturday, 24 October 2026 " +
       "at 10:00 at the Erciyes University Faculty of Medicine, Division of Pediatric Radiology, could not be held " +
       "because the required legal quorum was not reached. As announced earlier, the second meeting will be held " +
       "without a quorum requirement on Thursday, 26 November 2026 at 17:20 at Pine Beach Belek Congress Center, " +
@@ -206,7 +206,7 @@ const eventsEn: Record<string, EventEn> = {
   },
   "cumhuriyet-bayrami-2026": {
     topic: "Happy Republic Day, 29 October",
-    series: "Message from the Board of the Society of Pediatric Radiology",
+    series: "Message from the Board of the Turkish Society of Pediatric Radiology",
     body:
       "The Republic, entrusted to us by the great leader Mustafa Kemal Atatürk, is the strongest guarantee of " +
       "our bright future. In the 103rd year of our Republic, we continue to work with determination and faith " +
@@ -214,7 +214,7 @@ const eventsEn: Record<string, EventEn> = {
   },
   "olagan-genel-kurul-2026": {
     topic: "Ordinary General Assembly Meeting",
-    series: "Announcement of the Board of the Society of Pediatric Radiology",
+    series: "Announcement of the Board of the Turkish Society of Pediatric Radiology",
     body:
       "The Ordinary General Assembly of our society will be held on Saturday, 24 October 2026 at 10:00 at the " +
       "Erciyes University Faculty of Medicine, Division of Pediatric Radiology, with the agenda items listed " +
@@ -233,7 +233,7 @@ const eventsEn: Record<string, EventEn> = {
   },
   "yenidogan-akciger": {
     topic: "Clinical–Radiological Dialogue in Neonatal Lung Diseases",
-    series: "Society of Pediatric Radiology Continuing Education Meetings",
+    series: "Turkish Society of Pediatric Radiology Continuing Education Meetings",
   },
   "minik-hastalar-buyuk-aciller": {
     topic: "Little Patients, Big Emergencies",
@@ -241,7 +241,7 @@ const eventsEn: Record<string, EventEn> = {
   },
   "kore-pediatrik-radyoloji": {
     topic: "Korea and My Experiences with Pediatric Radiology in Korea",
-    series: "Society of Pediatric Radiology Continuing Education Meetings",
+    series: "Turkish Society of Pediatric Radiology Continuing Education Meetings",
   },
   "pediatrik-karaciger-tumorleri": {
     topic: "Pediatric Liver Tumors",

@@ -1,7 +1,7 @@
 import type { Dictionary } from "./tr";
 
 const en: Dictionary = {
-  siteName: "Society of Pediatric Radiology",
+  siteName: "Turkish Society of Pediatric Radiology",
   metaDescription:
     "Official website of the Turkish Society of Pediatric Radiology (Çocuk Radyolojisi Derneği). Education, science and solidarity in pediatric radiology.",
   nav: {
@@ -24,7 +24,7 @@ const en: Dictionary = {
     rights: "All rights reserved.",
   },
   marquee: {
-    kicker: "Society of Pediatric Radiology · 2014",
+    kicker: "Turkish Society of Pediatric Radiology · 2014",
     title: "Science and Solidarity in Pediatric Radiology",
     text: "Education, research and professional collaboration for accurate, safe and high-quality imaging of children.",
   },
@@ -42,7 +42,7 @@ const en: Dictionary = {
   about: {
     title: "About Us",
     introBefore:
-      "The Society of Pediatric Radiology was founded in ",
+      "The Turkish Society of Pediatric Radiology was founded in ",
     introAfter:
       " to bring together specialists working in pediatric radiology in Türkiye, to support scientific progress and to organize educational activities.",
     intro2:
@@ -149,10 +149,10 @@ const en: Dictionary = {
     info: "Contact Information",
     email: "Email",
     address: "Address",
-    addressName: "Society of Pediatric Radiology (Çocuk Radyolojisi Derneği)",
+    addressName: "Turkish Society of Pediatric Radiology (Çocuk Radyolojisi Derneği)",
     addressCity: "Kayseri, Türkiye",
     social: "Social Media",
-    youtubeLabel: "YouTube — Society of Pediatric Radiology",
+    youtubeLabel: "YouTube — Turkish Society of Pediatric Radiology",
   },
 };
 
