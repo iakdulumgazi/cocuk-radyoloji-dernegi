@@ -15,6 +15,12 @@ export default function HakkimizdaPage() {
     { name: "Prof. Dr. Ahmet SIĞIRCI", photo: "/board/sigirci.jpg" },
   ];
 
+  const pastPresidents = [
+    { term: "2014–2021", name: "Abdulhakim COŞKUN" },
+    { term: "2021–2023", name: "Berna OĞUZ" },
+    { term: "2023–2026", name: "Ahmet SIĞIRCI" },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
       <h1 className="text-3xl font-bold mb-2 text-slate-800">Hakkımızda</h1>
@@ -82,6 +88,17 @@ export default function HakkimizdaPage() {
             </div>
             <div className="font-semibold text-slate-800 text-sm leading-snug">{m.name}</div>
             <div className="text-xs mt-1 text-rose-500 font-medium">Denetleme Kurulu Üyesi</div>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="text-2xl font-bold mt-14 mb-2 text-slate-800">Eski Başkanlarımız</h2>
+      <div className="w-10 h-0.5 bg-rose-500 rounded mb-8" />
+      <div className="border border-slate-100 rounded-2xl divide-y divide-slate-100">
+        {pastPresidents.map((p) => (
+          <div key={p.term} className="flex items-center gap-6 px-5 py-4">
+            <div className="w-28 shrink-0 text-sm font-semibold text-rose-500">{p.term}</div>
+            <div className="text-sm font-semibold text-slate-800">{p.name}</div>
           </div>
         ))}
       </div>
