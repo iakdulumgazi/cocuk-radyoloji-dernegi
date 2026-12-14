@@ -10,9 +10,9 @@ export default function HakkimizdaPage() {
   ];
 
   const auditors = [
-    "Prof. Dr. Abdulhakim COŞKUN",
-    "Prof. Dr. Berna OĞUZ",
-    "Prof. Dr. Ahmet SIĞIRCI",
+    { name: "Prof. Dr. Abdulhakim COŞKUN", photo: "/board/coskun.jpg" },
+    { name: "Prof. Dr. Berna OĞUZ", photo: "/board/oguz.jpg" },
+    { name: "Prof. Dr. Ahmet SIĞIRCI", photo: "/board/sigirci.jpg" },
   ];
 
   return (
@@ -68,9 +68,19 @@ export default function HakkimizdaPage() {
       <h2 className="text-2xl font-bold mt-14 mb-2 text-slate-800">Denetleme Kurulu</h2>
       <div className="w-10 h-0.5 bg-rose-500 rounded mb-8" />
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
-        {auditors.map((name) => (
-          <div key={name} className="border border-slate-100 rounded-2xl p-5 text-center hover:shadow-md transition-all hover:-translate-y-0.5">
-            <div className="font-semibold text-slate-800 text-sm leading-snug">{name}</div>
+        {auditors.map((m) => (
+          <div key={m.name} className="border border-slate-100 rounded-2xl p-5 text-center hover:shadow-md transition-all hover:-translate-y-0.5">
+            <div className="w-24 h-24 rounded-full mx-auto mb-4 overflow-hidden border-2 border-slate-100">
+              <Image
+                src={m.photo}
+                alt={m.name}
+                width={96}
+                height={96}
+                className="w-full h-full object-cover"
+                unoptimized
+              />
+            </div>
+            <div className="font-semibold text-slate-800 text-sm leading-snug">{m.name}</div>
             <div className="text-xs mt-1 text-rose-500 font-medium">Denetleme Kurulu Üyesi</div>
           </div>
         ))}
