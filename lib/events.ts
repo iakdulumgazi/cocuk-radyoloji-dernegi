@@ -33,6 +33,7 @@ const all: WebinarEvent[] = [
     speakers: [],
     register: "",
     kind: "duyuru",
+    pdf: "/genel-kurul-2026-sonuclari.pdf",
     body:
       "Çocuk Radyolojisi Derneği Olağan Genel Kurul Toplantısı, 26 Kasım 2026 Perşembe günü " +
       "Pine Beach Belek Kongre Merkezi, Antalya'da yapılmıştır. Yapılan seçimler sonucunda aşağıda " +
