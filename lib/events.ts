@@ -22,6 +22,28 @@ export type WebinarEvent = {
 
 const all: WebinarEvent[] = [
   {
+    slug: "olagan-genel-kurul-2026-sonuclari",
+    poster: "/events/genel-kurul-sonuclari.jpg",
+    date: "26 Kasım 2026",
+    iso: "2026-11-26",
+    time: "",
+    topic: "Olağan Genel Kurul Sonuçları",
+    series: "Çocuk Radyolojisi Derneği Yönetim Kurulu Duyurusu",
+    moderators: [],
+    speakers: [],
+    register: "",
+    kind: "duyuru",
+    body:
+      "Çocuk Radyolojisi Derneği Olağan Genel Kurul Toplantısı, 26 Kasım 2026 Perşembe günü " +
+      "Pine Beach Belek Kongre Merkezi, Antalya'da yapılmıştır. Yapılan seçimler sonucunda aşağıda " +
+      "adı geçen üyelerimiz görev almıştır. Yönetim Kurulu: Başkan Prof. Dr. Suat Fitoz, Başkan " +
+      "Yardımcısı Prof. Dr. Meltem Ceyhan Bilgici, Genel Sekreter Doç. Dr. Zehra Filiz Karaman, " +
+      "Sayman Doç. Dr. İsmail Akdulum, Üye Doç. Dr. Ercan Ayaz. Denetleme Kurulu: Prof. Dr. " +
+      "Abdulhakim Coşkun, Prof. Dr. Berna Oğuz, Prof. Dr. Ahmet Sığırcı. Seçilen arkadaşlarımızı " +
+      "tebrik eder, derneğimize hizmetlerinde başarılar dileriz. Genel Kurul'a katılan tüm " +
+      "üyelerimize teşekkür ederiz.",
+  },
+  {
     slug: "olagan-genel-kurul-2026-yeni-duyuru",
     poster: "/events/genel-kurul-yeni-duyuru.jpg",
     date: "26 Kasım 2026",
@@ -192,6 +214,19 @@ export const events: WebinarEvent[] = [...all].sort((a, b) => b.iso.localeCompar
 type EventEn = { topic: string; series: string; body?: string };
 
 const eventsEn: Record<string, EventEn> = {
+  "olagan-genel-kurul-2026-sonuclari": {
+    topic: "Ordinary General Assembly Results",
+    series: "Announcement of the Board of the Turkish Society of Pediatric Radiology",
+    body:
+      "The Ordinary General Assembly of the Turkish Society of Pediatric Radiology was held on Thursday, " +
+      "26 November 2026 at Pine Beach Belek Congress Center, Antalya. As a result of the elections, the " +
+      "following members have been elected. Board of Directors: President Prof. Dr. Suat Fitoz, Vice " +
+      "President Prof. Dr. Meltem Ceyhan Bilgici, General Secretary Assoc. Prof. Dr. Zehra Filiz Karaman, " +
+      "Treasurer Assoc. Prof. Dr. İsmail Akdulum, Member Assoc. Prof. Dr. Ercan Ayaz. Audit Board: Prof. Dr. " +
+      "Abdulhakim Coşkun, Prof. Dr. Berna Oğuz, Prof. Dr. Ahmet Sığırcı. We congratulate our elected " +
+      "colleagues and wish them success in their service to our society. We thank all members who " +
+      "attended the General Assembly.",
+  },
   "olagan-genel-kurul-2026-yeni-duyuru": {
     topic: "New Announcement: Ordinary General Assembly",
     series: "Announcement of the Board of the Turkish Society of Pediatric Radiology",
