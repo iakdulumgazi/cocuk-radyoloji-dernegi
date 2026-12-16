@@ -41,7 +41,6 @@ export default async function Image() {
             background: "#ffffff",
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoSrc} alt="" width={300} height={300} />
         </div>
 

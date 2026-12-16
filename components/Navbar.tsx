@@ -36,7 +36,9 @@ export default function Navbar({ lang, siteName, nav }: { lang: Locale; siteName
   const rest = lang === "en" ? pathname.replace(/^\/en(?=\/|$)/, "") || "/" : pathname;
   const otherLang: Locale = lang === "en" ? "tr" : "en";
   const switchHref = localePath(otherLang, rest);
-  const [open, setOpen] = useState(false);
+  // Menü hangi sayfada açıldıysa o sayfada açık sayılır; sayfa değişince kendiliğinden kapanır.
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  const open = openFor === pathname;
   // Başta hepsi görünür; istemcide ölçüm yapılınca sığmayanlar menüye taşınır.
   const [visibleCount, setVisibleCount] = useState(links.length);
   const linkCount = links.length;
@@ -88,14 +90,11 @@ export default function Navbar({ lang, siteName, nav }: { lang: Locale; siteName
     };
   }, [recalc, lang]);
 
-  // Sayfa değişince menüyü kapat
-  useEffect(() => setOpen(false), [pathname]);
-
   // Dışarı tıklayınca menüyü kapat
   useEffect(() => {
     if (!open) return;
     const onDown = (e: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenFor(null);
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
@@ -158,7 +157,7 @@ export default function Navbar({ lang, siteName, nav }: { lang: Locale; siteName
 
               {overflow.length > 0 && (
                 <button
-                  onClick={() => setOpen((o) => !o)}
+                  onClick={() => setOpenFor(open ? null : pathname)}
                   className="px-3 h-11 ml-auto flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors"
                   aria-label={nav.menu}
                   aria-expanded={open}
