@@ -4,6 +4,9 @@
 
 export type Person = { name: string; affil?: string };
 
+// Fotoğraf galerisi: thumb önizleme, src tam boy; w/h önizlemenin boyutu (düzen kayması olmasın diye).
+export type GalleryPhoto = { src: string; thumb: string; w: number; h: number };
+
 export type WebinarEvent = {
   slug: string;
   poster: string;
@@ -18,9 +21,52 @@ export type WebinarEvent = {
   kind?: "webinar" | "duyuru";
   body?: string; // duyuru metni
   pdf?: string; // duyuru PDF'i
+  gallery?: GalleryPhoto[]; // fotoğraf galerisi
 };
 
+const turkradGallery: GalleryPhoto[] = [
+  { src: "/events/turkrad-2026/01.jpg", thumb: "/events/turkrad-2026/01-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/02.jpg", thumb: "/events/turkrad-2026/02-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/03.jpg", thumb: "/events/turkrad-2026/03-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/04.jpg", thumb: "/events/turkrad-2026/04-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/05.jpg", thumb: "/events/turkrad-2026/05-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/06.jpg", thumb: "/events/turkrad-2026/06-t.jpg", w: 480, h: 640 },
+  { src: "/events/turkrad-2026/07.jpg", thumb: "/events/turkrad-2026/07-t.jpg", w: 480, h: 640 },
+  { src: "/events/turkrad-2026/08.jpg", thumb: "/events/turkrad-2026/08-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/09.jpg", thumb: "/events/turkrad-2026/09-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/10.jpg", thumb: "/events/turkrad-2026/10-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/11.jpg", thumb: "/events/turkrad-2026/11-t.jpg", w: 360, h: 640 },
+  { src: "/events/turkrad-2026/12.jpg", thumb: "/events/turkrad-2026/12-t.jpg", w: 640, h: 360 },
+  { src: "/events/turkrad-2026/13.jpg", thumb: "/events/turkrad-2026/13-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/14.jpg", thumb: "/events/turkrad-2026/14-t.jpg", w: 640, h: 360 },
+  { src: "/events/turkrad-2026/15.jpg", thumb: "/events/turkrad-2026/15-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/16.jpg", thumb: "/events/turkrad-2026/16-t.jpg", w: 640, h: 480 },
+  { src: "/events/turkrad-2026/17.jpg", thumb: "/events/turkrad-2026/17-t.jpg", w: 640, h: 480 },
+];
+
 const all: WebinarEvent[] = [
+  {
+    slug: "turkrad-2026-anilar",
+    poster: "/events/turkrad-2026/01.jpg",
+    date: "28 Kasım 2026",
+    iso: "2026-11-28",
+    time: "",
+    topic: "TÜRKRAD 2026'dan Anılar",
+    series: "47. Ulusal Radyoloji Kongresi · 24–28 Kasım 2026 · Pine Beach Kongre Merkezi, Belek-Antalya",
+    moderators: [],
+    speakers: [],
+    register: "",
+    kind: "duyuru",
+    gallery: turkradGallery,
+    body:
+      "47. Ulusal Radyoloji Kongresi TÜRKRAD 2026, 24–28 Kasım tarihlerinde Belek, Antalya'da " +
+      "gerçekleştirildi. Kongre kapsamında derneğimizin Olağan Genel Kurul Toplantısı yapıldı; " +
+      "pediatrik radyoloji oturumlarında değerli meslektaşlarımız birbirinden zengin sunumlarla " +
+      "bilimsel programa katkı sağladı. Bilimsel içeriğin yanı sıra bir araya gelmenin keyfini de " +
+      "yaşadığımız bu güzel günlerden kareleri sizlerle paylaşıyoruz. Kongreye katılan, oturumlarda " +
+      "görev alan ve bu buluşmayı birlikte anlamlı kılan tüm meslektaşlarımıza teşekkür ederiz. " +
+      "Bir sonraki buluşmada görüşmek dileğiyle.",
+  },
   {
     slug: "olagan-genel-kurul-2026-sonuclari",
     poster: "/events/genel-kurul-sonuclari.jpg",
@@ -215,6 +261,17 @@ export const events: WebinarEvent[] = [...all].sort((a, b) => b.iso.localeCompar
 type EventEn = { topic: string; series: string; body?: string };
 
 const eventsEn: Record<string, EventEn> = {
+  "turkrad-2026-anilar": {
+    topic: "Memories from TÜRKRAD 2026",
+    series: "47th National Radiology Congress · 24–28 November 2026 · Pine Beach Congress Center, Belek-Antalya",
+    body:
+      "The 47th National Radiology Congress, TÜRKRAD 2026, was held in Belek, Antalya, on 24–28 November. " +
+      "Our society's Ordinary General Assembly took place during the congress, and our esteemed colleagues " +
+      "enriched the scientific program with excellent presentations in the pediatric radiology sessions. " +
+      "Alongside the scientific content, we also enjoyed coming together, and we are glad to share some " +
+      "moments from these lovely days with you. We thank all colleagues who attended the congress, took part " +
+      "in the sessions and made this gathering meaningful together. We look forward to seeing you at the next one.",
+  },
   "olagan-genel-kurul-2026-sonuclari": {
     topic: "Ordinary General Assembly Results",
     series: "Announcement of the Board of the Turkish Society of Pediatric Radiology",

@@ -75,6 +75,7 @@ const tr = {
     speaker: "Konuşmacı",
     speakers: "Konuşmacılar",
     register: "Kayıt İçin Tıklayınız",
+    gallery: "Fotoğraflar",
   },
   education: {
     title: "Eğitim & Kaynaklar",
