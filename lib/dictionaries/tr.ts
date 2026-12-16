@@ -78,6 +78,8 @@ const tr = {
     speakers: "Konuşmacılar",
     register: "Kayıt İçin Tıklayınız",
     gallery: "Fotoğraflar",
+    galleryMore: "Devamı…",
+    galleryLess: "Daha az göster",
   },
   education: {
     title: "Eğitim & Kaynaklar",

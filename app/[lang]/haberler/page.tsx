@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import PhotoGallery from "@/components/PhotoGallery";
 import { events, localizeEvent, translateAffil, WebinarEvent } from "@/lib/events";
 import { getDictionary, type Dictionary } from "@/lib/dictionaries";
 import { formatLongDate, hasLocale, localizeName, type Locale } from "@/lib/i18n";
@@ -96,30 +97,13 @@ function EventCard({ e, lang, t }: { e: WebinarEvent; lang: Locale; t: Dictionar
 
       {e.gallery && e.gallery.length > 0 && (
         <div className="sm:col-span-2 px-5 pb-6 sm:px-6">
-          <h3 className="text-sm font-semibold text-slate-600 mb-3">
-            {n.gallery} <span className="text-slate-400 font-normal">({e.gallery.length})</span>
-          </h3>
-          <div className="columns-2 sm:columns-3 lg:columns-4 gap-3">
-            {e.gallery.map((p, i) => (
-              <a
-                key={p.src}
-                href={p.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block mb-3 break-inside-avoid overflow-hidden rounded-lg bg-slate-100"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={p.thumb}
-                  width={p.w}
-                  height={p.h}
-                  loading="lazy"
-                  alt={`${e.topic} ${i + 1}`}
-                  className="w-full h-auto hover:scale-105 transition-transform duration-300"
-                />
-              </a>
-            ))}
-          </div>
+          <PhotoGallery
+            photos={e.gallery}
+            altBase={e.topic}
+            title={n.gallery}
+            more={n.galleryMore}
+            less={n.galleryLess}
+          />
         </div>
       )}
     </article>

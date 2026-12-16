@@ -81,6 +81,8 @@ const en: Dictionary = {
     speakers: "Speakers",
     register: "Click to Register",
     gallery: "Photos",
+    galleryMore: "More…",
+    galleryLess: "Show less",
   },
   education: {
     title: "Education & Resources",
