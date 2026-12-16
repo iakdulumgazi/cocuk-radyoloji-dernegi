@@ -18,7 +18,7 @@ export type WebinarEvent = {
   moderators: Person[];
   speakers: Person[];
   register: string; // kayıt linki (boşsa buton gösterilmez)
-  kind?: "webinar" | "duyuru";
+  kind?: "webinar" | "duyuru" | "kongre";
   body?: string; // duyuru metni
   pdf?: string; // duyuru PDF'i
   gallery?: GalleryPhoto[]; // fotoğraf galerisi
@@ -56,7 +56,7 @@ const all: WebinarEvent[] = [
     moderators: [],
     speakers: [],
     register: "",
-    kind: "duyuru",
+    kind: "kongre",
     gallery: turkradGallery,
     body:
       "47. Ulusal Radyoloji Kongresi TÜRKRAD 2026, 24–28 Kasım tarihlerinde Belek, Antalya'da " +

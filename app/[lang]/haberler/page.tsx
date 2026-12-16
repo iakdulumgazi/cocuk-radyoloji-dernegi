@@ -28,11 +28,13 @@ function EventCard({ e, lang, t }: { e: WebinarEvent; lang: Locale; t: Dictionar
       </a>
       <div className="p-5 sm:py-6 sm:pr-6 sm:pl-0">
         <div className="flex items-center gap-2 mb-3">
-          {e.kind === "duyuru" ? (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">{n.announcement}</span>
-          ) : (
-            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">{n.webinar}</span>
-          )}
+          {e.kind === "kongre" ? (
+<span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">{n.congress}</span>
+) : e.kind === "duyuru" ? (
+<span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">{n.announcement}</span>
+) : (
+<span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">{n.webinar}</span>
+)}
           <span className="text-xs text-slate-400">{formatLongDate(e.iso, lang, e.date)}{e.time && ` · ${e.time}`}</span>
         </div>
         <h2 className="text-lg font-bold text-slate-800 leading-snug">{e.topic}</h2>
