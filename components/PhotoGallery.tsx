@@ -13,7 +13,7 @@ type Props = {
 };
 
 // Fotoğraf galerisi: ilk birkaç fotoğraf görünür, kalanı "Devamı…" ile açılır.
-export default function PhotoGallery({ photos, altBase, title, more, less, initial = 5 }: Props) {
+export default function PhotoGallery({ photos, altBase, title, more, less, initial = 4 }: Props) {
   const [open, setOpen] = useState(false);
   const shown = open ? photos : photos.slice(0, initial);
   const hidden = photos.length - initial;
@@ -23,7 +23,7 @@ export default function PhotoGallery({ photos, altBase, title, more, less, initi
       <h3 className="text-sm font-semibold text-slate-600 mb-3">
         {title} <span className="text-slate-400 font-normal">({photos.length})</span>
       </h3>
-      <div className="columns-2 sm:columns-3 lg:columns-4 gap-3">
+      <div className={`${open ? "columns-2 sm:columns-3 lg:columns-4" : "columns-2 lg:columns-4"} gap-3`}>
         {shown.map((p, i) => (
           <a
             key={p.src}
